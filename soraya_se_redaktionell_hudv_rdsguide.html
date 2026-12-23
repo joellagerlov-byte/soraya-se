@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="sv" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>soraya.se — Redaktionell hudvårdsguide</title>
+    <meta name="description" content="En redaktionell guide till nordiska och naturliga hudvårdsritualer, barriärvård och effektiva botaniska ingredienser som arganolja, niacinamid och kaktusfikonfröolja.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Inter (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF9F6',
+                        sand: '#EAE5DC',
+                        charcoal: '#1F1F1F',
+                        sage: '#4A5D4E',
+                        muted: '#5C5A55'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1F1F1F;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Mjuk övergång för FAQ-dragspel */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 360px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="font-sans text-charcoal selection:bg-sage selection:text-cream">
+
+    <!-- 1. Sticky navigering -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-sand transition-all">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-2xl sm:text-3xl tracking-tight font-medium text-charcoal flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block"></span>
+                soraya.se
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest text-muted font-medium" aria-label="Huvudmeny">
+                <a href="#hudtyper" class="hover:text-charcoal transition-colors">Hudtyper</a>
+                <a href="#ingredienser" class="hover:text-charcoal transition-colors">Ingredienser</a>
+                <a href="#faq" class="hover:text-charcoal transition-colors">Vanliga frågor</a>
+            </nav>
+
+            <!-- Mobilmeny-knapp -->
+            <button id="mobile-menu-btn" aria-label="Öppna meny" class="md:hidden p-2 text-charcoal focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobilmeny -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sand px-6 py-4 space-y-3 text-sm uppercase tracking-wider text-muted">
+            <a href="#hudtyper" class="block py-1 hover:text-charcoal">Hudtyper</a>
+            <a href="#ingredienser" class="block py-1 hover:text-charcoal">Ingredienser</a>
+            <a href="#faq" class="block py-1 hover:text-charcoal">Vanliga frågor</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Redaktionell Hero-sektion -->
+        <section class="pt-20 pb-24 sm:pt-28 sm:pb-32 px-6 border-b border-sand">
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-xs uppercase tracking-[0.2em] text-sage font-semibold mb-6">
+                    Nordisk hudvård &bull; Barriärvård &amp; Botanik
+                </p>
+                <h1 class="font-serif text-4xl sm:text-6xl font-normal leading-[1.12] tracking-tight text-charcoal mb-8">
+                    Naturliga hudvårdsritualer för en lugn och motståndskraftig hud
+                </h1>
+                <p class="text-base sm:text-lg text-muted leading-relaxed font-light max-w-2xl mx-auto mb-10">
+                    Välkommen till soraya.se — en redaktionell guide till genomtänkt hudvård utan onödiga steg. Med fokus på stärkande barriärvård, skonsamma rutiner och effektiva botaniska ingredienser skapar vi hållbara resultat för vårt nordiska klimat.
+                </p>
+                <a href="#hudtyper" class="inline-flex items-center gap-2 bg-charcoal text-cream px-8 py-3.5 rounded-full text-xs uppercase tracking-widest font-medium hover:bg-sage transition-colors duration-300 shadow-sm">
+                    Hitta din rutin
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. Interaktivt Hudtypsfilter (Morgon & Kväll) -->
+        <section id="hudtyper" class="py-20 sm:py-24 px-6 bg-sand/40 border-b border-sand">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs uppercase tracking-[0.18em] text-sage font-semibold">Interaktiv guide</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl mt-2 text-charcoal">Välj din hudtyp</h2>
+                    <p class="text-sm text-muted mt-3 font-light max-w-xl mx-auto">
+                        Klicka på din hudtyp nedan för att se en balanserad rekommendation för både morgon- och kvällsrutinen.
+                    </p>
+                </div>
+
+                <!-- 4 Valbara flikar -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10" role="tablist" aria-label="Välj hudtyp">
+                    <button type="button" data-type="torr" class="skin-tab active px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-all bg-charcoal text-cream border border-charcoal">
+                        Torr hy
+                    </button>
+                    <button type="button" data-type="kanslig" class="skin-tab px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-all bg-cream text-muted border border-sand hover:border-charcoal/40 hover:text-charcoal">
+                        Känslig hy
+                    </button>
+                    <button type="button" data-type="kombinerad" class="skin-tab px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-all bg-cream text-muted border border-sand hover:border-charcoal/40 hover:text-charcoal">
+                        Kombinerad / Oljig hy
+                    </button>
+                    <button type="button" data-type="mogen" class="skin-tab px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-all bg-cream text-muted border border-sand hover:border-charcoal/40 hover:text-charcoal">
+                        Mogen hy
+                    </button>
+                </div>
+
+                <!-- Dynamiskt rutin-kort -->
+                <div id="routine-display" class="bg-cream rounded-2xl border border-sand p-8 sm:p-10 shadow-sm transition-opacity duration-300">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                        <!-- Morgonrutin -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-5">
+                                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                <h3 class="text-xs uppercase tracking-widest font-semibold text-charcoal">Morgonrutin</h3>
+                            </div>
+                            <ul id="am-list" class="space-y-4 text-sm text-muted font-light leading-relaxed">
+                                <!-- Fylls i via JavaScript -->
+                            </ul>
+                        </div>
+                        <!-- Kvällsrutin -->
+                        <div class="pt-6 md:pt-0 md:border-l md:border-sand md:pl-10">
+                            <div class="flex items-center gap-2 mb-5">
+                                <span class="w-2 h-2 rounded-full bg-charcoal"></span>
+                                <h3 class="text-xs uppercase tracking-widest font-semibold text-charcoal">Kvällsrutin</h3>
+                            </div>
+                            <ul id="pm-list" class="space-y-4 text-sm text-muted font-light leading-relaxed">
+                                <!-- Fylls i via JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                    <p id="routine-note" class="mt-8 pt-6 border-t border-sand text-xs text-sage italic">
+                        <!-- Fylls i via JavaScript -->
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Fördjupande Ingredienssektion (3 block) -->
+        <section id="ingredienser" class="py-20 sm:py-28 px-6 border-b border-sand bg-white/40">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="text-xs uppercase tracking-[0.18em] text-sage font-semibold">Råvarulexikon</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl mt-3 text-charcoal">Nyckelingredienser</h2>
+                    <p class="text-muted text-sm sm:text-base font-light mt-4 max-w-xl mx-auto">
+                        Tre välbeprövade råvaror som arbetar i harmoni med huden för att ge långsiktig fukt, balans och naturlig lyster.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-10">
+                    <!-- Ingrediens 1: Arganolja -->
+                    <article class="bg-cream rounded-2xl border border-sand p-8 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                        <div class="md:col-span-4">
+                            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal">Arganolja</h3>
+                            <p class="text-xs uppercase tracking-wider text-sage mt-1.5 font-medium">Argania Spinosa Kernel Oil</p>
+                        </div>
+                        <div class="md:col-span-8 text-sm sm:text-base text-muted leading-relaxed font-light space-y-3">
+                            <p>
+                                Kallpressad <a href="https://mbeauty.club/products/organic-argan-oil-50ml" target="_blank" rel="noopener" class="underline decoration-[#4A5D4E] underline-offset-4 hover:text-[#4A5D4E] transition-colors font-medium">arganolja</a> är naturligt rik på vitamin E och essentiella fettsyror som oljesyra och linolsyra. Den ger djupgående näring och ett mjukt skydd som stärker hudbarriären mot kyla och torr inomhusluft.
+                            </p>
+                            <p>
+                                Oljan absorberas jämnt utan att kännas tung och fungerar utmärkt som sista steg i kvällsrutinen för att kapsla in fukten från din nattkräm, eller som en lugnande behandling för torra partier.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Ingrediens 2: Niacinamid -->
+                    <article class="bg-cream rounded-2xl border border-sand p-8 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                        <div class="md:col-span-4">
+                            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal">Niacinamid</h3>
+                            <p class="text-xs uppercase tracking-wider text-sage mt-1.5 font-medium">Vitamin B3</p>
+                        </div>
+                        <div class="md:col-span-8 text-sm sm:text-base text-muted leading-relaxed font-light space-y-3">
+                            <p>
+                                Den vattenlösliga vitaminen <a href="https://mbeauty.club/collections/niacinamide-brighteners" target="_blank" rel="noopener" class="underline decoration-[#4A5D4E] underline-offset-4 hover:text-[#4A5D4E] transition-colors font-medium">niacinamid</a> är en verklig mångsysslare i modern hudvård. Den hjälper till att stärka hudbarriären genom att stötta hudens egen ceramidproduktion, samtidigt som den balanserar talgproduktionen.
+                            </p>
+                            <p>
+                                Regelbunden användning dämpar ytlig rodnad, förfinar synliga porer och jämnar ut hudtonen. Den tolereras väl av de flesta hudtyper och kan enkelt kombineras med både fuktserum och botaniska oljor.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Ingrediens 3: Kaktusfikonfröolja (Endast redaktionell text, inga länkar) -->
+                    <article class="bg-cream rounded-2xl border border-sand p-8 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                        <div class="md:col-span-4">
+                            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal">Kaktusfikonfröolja</h3>
+                            <p class="text-xs uppercase tracking-wider text-sage mt-1.5 font-medium">Opuntia Ficus-Indica</p>
+                        </div>
+                        <div class="md:col-span-8 text-sm sm:text-base text-muted leading-relaxed font-light space-y-3">
+                            <p>
+                                Kallpressad olja från kaktusfikonets små frön räknas som en av växtrikets mest koncentrerade skönhetsoljor. Den har en exceptionellt hög andel naturligt vitamin E, växtsteroler och linolsyra som vårdar huden på djupet och bidrar till förbättrad elasticitet.
+                            </p>
+                            <p>
+                                Tack vare sin lätta, torra konsistens sjunker den snabbt in i huden och ger en mjuk lyster utan att täppa till porerna. Den passar särskilt bra runt det känsliga ögonområdet samt för mogen eller fuktfattig hud.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Utfällbar FAQ (Vanliga frågor) -->
+        <section id="faq" class="py-20 sm:py-28 px-6">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="text-xs uppercase tracking-[0.18em] text-sage font-semibold">Redaktionen svarar</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl mt-2 text-charcoal">Vanliga frågor</h2>
+                </div>
+
+                <div class="divide-y divide-sand border-t border-b border-sand">
+                    <!-- FAQ 1 -->
+                    <div class="accordion-item py-5">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 group">
+                            <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-sage transition-colors">
+                                I vilken ordning ska jag applicera mina hudvårdsprodukter?
+                            </span>
+                            <span class="accordion-icon text-2xl font-light text-sage transition-transform duration-300 flex-shrink-0">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="pt-3 text-sm text-muted leading-relaxed font-light pr-6">
+                                En enkel tumregel är att gå från tunnast till fylligast konsistens. Börja med rengöring, följ upp med vattenbaserat serum (som hyaluronsyra eller niacinamid), applicera sedan din fuktkräm och avsluta med 2–3 droppar ansiktsolja. På morgonen är solskydd alltid det allra sista steget.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="accordion-item py-5">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 group">
+                            <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-sage transition-colors">
+                                Kan man kombinera niacinamid med ansiktsoljor?
+                            </span>
+                            <span class="accordion-icon text-2xl font-light text-sage transition-transform duration-300 flex-shrink-0">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="pt-3 text-sm text-muted leading-relaxed font-light pr-6">
+                                Ja, de kompletterar varandra mycket väl. Niacinamid är vattenlösligt och appliceras direkt på lätt fuktad hud efter rengöring, medan oljor som arganolja eller kaktusfikonfröolja läggs över fuktkrämen för att låsa in fukten och ge extra barriärstöd.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="accordion-item py-5">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 group">
+                            <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-sage transition-colors">
+                                Hur tar jag bäst hand om en känslig eller irriterad hudbarriär?
+                            </span>
+                            <span class="accordion-icon text-2xl font-light text-sage transition-transform duration-300 flex-shrink-0">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="pt-3 text-sm text-muted leading-relaxed font-light pr-6">
+                                Skala tillbaka rutinen till grunderna: en mild, oparfymerad rengöring, en lugnande barriärkräm med ceramider och dagligt solskydd. Pausa starka syror och peeling tills huden känns lugn och återfuktad igen, och tvätta aldrig ansiktet med för varmt vatten.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="accordion-item py-5">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 group">
+                            <span class="font-serif text-xl sm:text-2xl text-charcoal group-hover:text-sage transition-colors">
+                                Vad bör en enkel och effektiv kvällsrutin innehålla?
+                            </span>
+                            <span class="accordion-icon text-2xl font-light text-sage transition-transform duration-300 flex-shrink-0">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="pt-3 text-sm text-muted leading-relaxed font-light pr-6">
+                                På kvällen handlar hudvård om att tvätta bort dagens solskydd och föroreningar och stötta hudens naturliga återhämtning. En mild rengöring, ett balanserande serum och en näringsrik nattkräm (eventuellt förseglad med några droppar botanisk olja under vinterhalvåret) räcker långt.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Minimalistisk footer -->
+    <footer class="bg-white/70 border-t border-sand py-12 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-muted">
+                <a href="#" class="flex items-center gap-2 font-serif text-xl text-charcoal">
+                    <span class="w-2 h-2 rounded-full bg-sage inline-block"></span>
+                    soraya.se
+                </a>
+
+                <div class="flex items-center gap-6 uppercase tracking-widest">
+                    <a href="#hudtyper" class="hover:text-charcoal transition-colors">Hudtyper</a>
+                    <a href="#ingredienser" class="hover:text-charcoal transition-colors">Ingredienser</a>
+                    <a href="#faq" class="hover:text-charcoal transition-colors">Vanliga frågor</a>
+                </div>
+
+                <p class="font-light text-center sm:text-right">
+                    &copy; 2026 soraya.se &mdash; Redaktionell hudvårdsguide
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript för interaktivitet -->
+    <script>
+        // 1. Mobilmeny
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Interaktivt hudtypsfilter
+        const routinesData = {
+            torr: {
+                am: [
+                    "<strong>Rengöring:</strong> Skölj med ljummet vatten eller använd en mild rengöringsmjölk.",
+                    "<strong>Serum:</strong> Fuktgivande serum med hyaluronsyra på lätt fuktad hud.",
+                    "<strong>Återfuktning:</strong> Rik ceramidkräm som dämpar stramhet under dagen.",
+                    "<strong>Solskydd:</strong> Återfuktande bredspektrigt solskydd, SPF 30–50."
+                ],
+                pm: [
+                    "<strong>Rengöring:</strong> Närande rengöringsbalm eller olja som löser upp solskydd skonsamt.",
+                    "<strong>Serum:</strong> Niacinamid (4–5 %) för att stärka hudens egen barriär.",
+                    "<strong>Återfuktning:</strong> Barriärkräm följt av 2–3 droppar kallpressad arganolja.",
+                    "<strong>Tips:</strong> Extra rikt lager på kinder och runt näsvingar vid behov."
+                ],
+                note: "Redaktionens råd: Undvik hett vatten i ansiktet och lägg till en extra droppe olja i nattkrämen under kalla vintermånader."
+            },
+            kanslig: {
+                am: [
+                    "<strong>Rengöring:</strong> Enbart ljummet vatten; klappa huden torr med mjuk handduk.",
+                    "<strong>Serum:</strong> Parfymfritt serum med pantenol eller mild niacinamid.",
+                    "<strong>Återfuktning:</strong> Lugnande barriärkräm utan eteriska oljor.",
+                    "<strong>Solskydd:</strong> Fysikaliskt solskydd med zinkoxid (SPF 30+) som sällan svider."
+                ],
+                pm: [
+                    "<strong>Rengöring:</strong> Ultra-mild rengöringslotion som inte löddrar.",
+                    "<strong>Serum:</strong> Återfuktande och lugnande serum med centella eller havreextrakt.",
+                    "<strong>Återfuktning:</strong> Rik, oparfymerad kräm för att lugna hudbarriären under natten.",
+                    "<strong>Tips:</strong> Håll rutinen enkel och undvik aktiva syror."
+                ],
+                note: "Redaktionens råd: Testa alltid nya produkter på ett litet område vid käklinjen i 48 timmar innan full applicering."
+            },
+            kombinerad: {
+                am: [
+                    "<strong>Rengöring:</strong> Skonsam gelrengöring som tar bort överskottstalg utan att torka ut.",
+                    "<strong>Serum:</strong> Niacinamid (5 %) för att balansera glans och förfina porer.",
+                    "<strong>Återfuktning:</strong> Lätt gelkräm som återfuktar utan att kännas tung.",
+                    "<strong>Solskydd:</strong> Lätt, icke-komedogen solskyddsfluid, SPF 30–50."
+                ],
+                pm: [
+                    "<strong>Rengöring:</strong> Mild gelrengöring för att avlägsna solskydd och smuts.",
+                    "<strong>Serum:</strong> Balanserande niacinamid eller mild exfoliering 1–2 kvällar i veckan.",
+                    "<strong>Återfuktning:</strong> Lätt fuktkräm, eventuellt 1–2 droppar snabbabsorberande kaktusfikonfröolja.",
+                    "<strong>Tips:</strong> Anpassa mängden kräm mellan T-zon och torrare kinder."
+                ],
+                note: "Redaktionens råd: Även en oljig T-zon behöver fukt. Hoppar man över krämen kompenserar huden ofta genom att producera mer talg."
+            },
+            mogen: {
+                am: [
+                    "<strong>Rengöring:</strong> Mjukgörande rengöringskräm som bevarar hudens naturliga lipider.",
+                    "<strong>Serum:</strong> Antioxidantserum eller peptider tillsammans med niacinamid.",
+                    "<strong>Återfuktning:</strong> Näringsrik dagkräm med ceramider och lipider.",
+                    "<strong>Solskydd:</strong> Dagligt bredspektrigt solskydd, SPF 50."
+                ],
+                pm: [
+                    "<strong>Rengöring:</strong> Skonsam olje- eller krämrengöring som vårdar samtidigt som den rengör.",
+                    "<strong>Serum:</strong> Stärkande nattserum rikt på peptider och vitamin B3.",
+                    "<strong>Återfuktning:</strong> Fyllig nattkräm förseglad med 2–3 droppar kaktusfikonfröolja eller arganolja.",
+                    "<strong>Tips:</strong> Glöm inte att inkludera hals och dekolletage i rutinen."
+                ],
+                note: "Redaktionens råd: Kombinera närande botaniska oljor med dagligt solskydd för att bevara hudens spänst och lyster över tid."
+            }
+        };
+
+        const tabs = document.querySelectorAll('.skin-tab');
+        const amList = document.getElementById('am-list');
+        const pmList = document.getElementById('pm-list');
+        const routineNote = document.getElementById('routine-note');
+        const routineDisplay = document.getElementById('routine-display');
+
+        function renderRoutine(type) {
+            const data = routinesData[type];
+            routineDisplay.style.opacity = '0.35';
+            setTimeout(() => {
+                amList.innerHTML = data.am.map(item => `<li class="flex gap-2.5"><span class="text-sage mt-0.5">&bull;</span><span>${item}</span></li>`).join('');
+                pmList.innerHTML = data.pm.map(item => `<li class="flex gap-2.5"><span class="text-charcoal mt-0.5">&bull;</span><span>${item}</span></li>`).join('');
+                routineNote.textContent = data.note;
+                routineDisplay.style.opacity = '1';
+            }, 120);
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('bg-charcoal', 'text-cream', 'border-charcoal');
+                    t.classList.add('bg-cream', 'text-muted', 'border-sand');
+                });
+                tab.classList.remove('bg-cream', 'text-muted', 'border-sand');
+                tab.classList.add('bg-charcoal', 'text-cream', 'border-charcoal');
+                renderRoutine(tab.dataset.type);
+            });
+        });
+
+        // Visa "Torr hy" som standard vid laddning
+        renderRoutine('torr');
+
+        // 3. FAQ-dragspel
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            const trigger = item.querySelector('.accordion-trigger');
+            trigger.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                accordionItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
